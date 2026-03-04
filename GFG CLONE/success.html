@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Successful | Code Guide</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6D28D9',
+            darkbg: '#0F0724',
+            surface: '#1A1033'
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-darkbg text-white font-body min-h-screen flex items-center justify-center overflow-hidden">
+
+  <div class="max-w-2xl w-full px-6 text-center">
+    
+    <div class="mb-8 relative inline-block">
+      <div class="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center mx-auto shadow-lg shadow-green-500/20">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <div class="absolute inset-0 w-24 h-24 bg-green-500 rounded-full animate-ping opacity-20 mx-auto"></div>
+    </div>
+
+    <h1 class="font-heading text-4xl md:text-5xl font-extrabold mb-4">
+      You're <span class="text-purple-400">In!</span>
+    </h1>
+    <p class="text-gray-400 text-lg mb-10 max-w-md mx-auto leading-relaxed">
+      Your payment has been received. Our team is verifying your transaction ID. You'll get full access within <span class="text-white font-bold">15 minutes</span>.
+    </p>
+
+    <div class="grid sm:grid-cols-2 gap-4 text-left">
+      
+      <a href="dashboard.html" class="bg-surface border border-white/10 p-6 rounded-2xl hover:border-purple-500/50 transition-all group">
+        <div class="bg-purple-500/20 w-10 h-10 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+          🚀
+        </div>
+        <h3 class="font-bold mb-1">Go to Dashboard</h3>
+        <p class="text-sm text-gray-400">Start your first lesson and track progress.</p>
+      </a>
+
+      <a href="#" class="bg-surface border border-white/10 p-6 rounded-2xl hover:border-blue-500/50 transition-all group">
+        <div class="bg-blue-500/20 w-10 h-10 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+          💬
+        </div>
+        <h3 class="font-bold mb-1">Join Discord</h3>
+        <p class="text-sm text-gray-400">Connect with 5,000+ other developers.</p>
+      </a>
+
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-white/5">
+      <p class="text-gray-500 text-sm">
+        Didn't receive an email? <a href="contact.html" class="text-purple-400 underline underline-offset-4">Contact Support</a>
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    // Trigger Confetti on Load
+    window.onload = function() {
+      var duration = 3 * 1000;
+      var end = Date.now() + duration;
+
+      (function frame() {
+        confetti({
+          particleCount: 3,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 },
+          colors: ['#6D28D9', '#9333EA', '#10B981']
+        });
+        confetti({
+          particleCount: 3,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 },
+          colors: ['#6D28D9', '#9333EA', '#10B981']
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      }());
+    };
+  </script>
+
+</body>
+</html>

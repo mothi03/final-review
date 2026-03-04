@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Code Guide</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6D28D9',
+            secondary: '#9333EA',
+            darkbg: '#0F0724'
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-darkbg text-white font-body min-h-screen flex flex-col">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between relative">
+
+  <!-- LOGO -->
+  <div class="font-heading font-semibold text-xl tracking-wide">
+    Code Guide
+  </div>
+
+  <!-- DESKTOP MENU -->
+  <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+    <a href="index.html" class="hover:text-white">Home</a>
+    <a href="course.html" class="hover:text-white">Courses</a>
+    <a href="about.html" class="hover:text-white">About</a>
+    <a href="pricing.html" class="hover:text-white">Pricing</a>
+    <a href="contact.html" class="hover:text-white">Contact</a>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="flex items-center gap-3">
+
+    <!-- MOBILE TOGGLE -->
+    <button
+      id="mobileToggleBtn"
+      type="button"
+      class="md:hidden text-gray-300 hover:text-white text-3xl p-2"
+    >
+      ☰
+    </button>
+
+    <!-- LOGIN / PROFILE JS -->
+    <div id="navAuthBtn"></div>
+
+  </div>
+
+  <!-- MOBILE MENU PANEL -->
+  <div id="mobileMenu"
+    class="absolute top-full left-0 w-full bg-[#12092f] border-t border-white/10
+           hidden md:hidden z-40">
+
+    <div class="flex flex-col px-6 py-4 space-y-4 text-sm text-gray-300">
+      <a href="index.html">Home</a>
+      <a href="course.html">Courses</a>
+      <a href="about.html">About</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+</nav>
+
+
+<!-- ================= LOGIN SECTION ================= -->
+<section class="flex-grow flex items-center justify-center px-6 py-20">
+  <div class="bg-white text-black rounded-3xl shadow-2xl w-full max-w-md p-8">
+
+    <h2 class="font-heading text-3xl font-bold text-center mb-2">
+      Welcome Back 👋
+    </h2>
+
+    <p class="text-center text-gray-500 mb-8">
+      Login to continue learning with Code Guide
+    </p>
+
+    <!-- LOGIN FORM -->
+    <div class="space-y-5">
+
+      <div>
+        <label class="block text-sm font-medium mb-1">Email Address</label>
+        <input
+          id="email"
+          type="email"
+          placeholder="you@example.com"
+          class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1">Password</label>
+        <input
+          id="password"
+          type="password"
+          placeholder="••••••••"
+          class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
+        />
+      </div>
+
+      <button
+        onclick="login()"
+        class="w-full bg-purple-600 text-white py-3 rounded-full font-semibold hover:bg-purple-700 transition">
+        Login
+      </button>
+
+    </div>
+
+    <!-- REGISTER LINK -->
+    <p class="text-center text-sm text-gray-500 mt-6">
+      Don’t have an account?
+      <a href="signup.html" class="text-purple-600 font-medium hover:underline">
+        Sign up
+      </a>
+    </p>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-gradient-to-b from-[#12092f] to-[#0F0724] text-gray-300">
+  <div class="border-t border-white/10 py-4 text-center text-sm">
+    © 2026 <span class="text-white font-medium">Code Guide</span>. All rights reserved.
+  </div>
+</footer>
+
+<!-- CONNECT JS -->
+<script src="script.js"></script>
+
+</body>
+</html>

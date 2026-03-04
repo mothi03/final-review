@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses | Code Guide</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6D28D9',
+            secondary: '#9333EA',
+            darkbg: '#0F0724'
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-darkbg text-white font-body">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between relative">
+
+  <!-- LOGO -->
+  <div class="font-heading font-semibold text-xl tracking-wide">
+    Code Guide
+  </div>
+
+  <!-- DESKTOP MENU -->
+  <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+    <a href="index.html" class="hover:text-white">Home</a>
+    <a href="course.html" class="hover:text-white">Courses</a>
+    <a href="about.html" class="hover:text-white">About</a>
+    <a href="pricing.html" class="hover:text-white">Pricing</a>
+    <a href="contact.html" class="hover:text-white">Contact</a>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="flex items-center gap-3">
+
+    <!-- MOBILE TOGGLE -->
+    <button
+      id="mobileToggleBtn"
+      type="button"
+      class="md:hidden text-gray-300 hover:text-white text-3xl p-2"
+    >
+      ☰
+    </button>
+
+    <!-- LOGIN / PROFILE JS -->
+    <div id="navAuthBtn"></div>
+
+  </div>
+
+  <!-- MOBILE MENU PANEL -->
+  <div id="mobileMenu"
+    class="absolute top-full left-0 w-full bg-[#12092f] border-t border-white/10
+           hidden md:hidden z-40">
+
+    <div class="flex flex-col px-6 py-4 space-y-4 text-sm text-gray-300">
+      <a href="index.html">Home</a>
+      <a href="course.html">Courses</a>
+      <a href="about.html">About</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+</nav>
+
+
+<!-- ================= HEADER ================= -->
+<section class="text-center py-16 px-6">
+  <h1 class="font-heading text-4xl md:text-5xl font-extrabold">
+    Our <span class="text-purple-400">Courses</span>
+  </h1>
+  <p class="text-gray-300 mt-4 max-w-2xl mx-auto">
+    Industry-ready, project-based learning paths
+  </p>
+</section>
+
+<!-- ================= COURSES ================= -->
+<section class="max-w-7xl mx-auto px-6 pb-24">
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+
+    <!-- Course 1 -->
+    <div class="bg-white text-black rounded-3xl p-6 shadow-xl">
+      <div class="h-40 rounded-2xl overflow-hidden mb-4">
+        <img src="images.jpg" class="w-full h-full object-cover">
+      </div>
+      <span class="text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full">
+        Beginner
+      </span>
+      <h3 class="font-heading font-semibold text-lg mt-4">
+        Full Stack Web Development
+      </h3>
+      <p class="text-sm text-gray-600 mt-2">
+        HTML, CSS, JS, backend & real projects
+      </p>
+      <div class="flex justify-between items-center mt-6">
+        <p class="font-bold text-purple-600">₹4,999</p>
+        <button onclick="enroll(1)"
+          class="bg-purple-600 text-white px-4 py-2 rounded-full text-sm">
+          Enroll
+        </button>
+      </div>
+    </div>
+
+    <!-- Course 2 -->
+    <div class="bg-white text-black rounded-3xl p-6 shadow-xl">
+      <div class="h-40 rounded-2xl overflow-hidden mb-4">
+        <img src="Java-DSA-Mastery.webp" class="w-full h-full object-cover">
+      </div>
+      <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full">
+        Intermediate
+      </span>
+      <h3 class="font-heading font-semibold text-lg mt-4">
+        Java & DSA Mastery
+      </h3>
+      <p class="text-sm text-gray-600 mt-2">
+        Crack interviews with strong fundamentals
+      </p>
+      <div class="flex justify-between items-center mt-6">
+        <p class="font-bold text-purple-600">₹3,999</p>
+        <button onclick="enroll(2)"
+          class="bg-purple-600 text-white px-4 py-2 rounded-full text-sm">
+          Enroll
+        </button>
+      </div>
+    </div>
+
+    <!-- Course 3 -->
+    <div class="bg-white text-black rounded-3xl p-6 shadow-xl">
+      <div class="h-40 rounded-2xl overflow-hidden mb-4">
+        <img src="download.jpg" class="w-full h-full object-cover">
+      </div>
+      <span class="text-xs bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full">
+        Advanced
+      </span>
+      <h3 class="font-heading font-semibold text-lg mt-4">
+        UI / UX Design
+      </h3>
+      <p class="text-sm text-gray-600 mt-2">
+        Figma, UI systems & client projects
+      </p>
+      <div class="flex justify-between items-center mt-6">
+        <p class="font-bold text-purple-600">₹2,999</p>
+        <button onclick="enroll(3)"
+          class="bg-purple-600 text-white px-4 py-2 rounded-full text-sm">
+          Enroll
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= JS ================= -->
+<script src="script.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    updateNavbar();
+  });
+</script>
+
+</body>
+</html>

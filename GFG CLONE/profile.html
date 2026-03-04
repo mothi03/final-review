@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Profile | Code Guide</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6D28D9',
+            secondary: '#9333EA',
+            darkbg: '#0F0724',
+            surface: '#160B33'
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    .bg-glow {
+      background: radial-gradient(circle at 50% -20%, #6d28d933 0%, transparent 50%);
+    }
+    .glass-card {
+      background: rgba(22, 11, 51, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+  </style>
+</head>
+
+<body class="bg-darkbg text-white font-body bg-glow min-h-screen flex flex-col">
+
+<nav class="border-b border-white/5 bg-darkbg/50 backdrop-blur-md sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="font-heading font-bold text-xl tracking-tight flex items-center gap-2">
+      <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-sm text-white">CG</div>
+      Code Guide
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="dashboard.html" class="text-sm font-medium text-gray-400 hover:text-white transition">← Dashboard</a>
+      <button onclick="logoutUser()" class="text-sm font-bold text-red-400 hover:text-red-300 transition">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-5xl mx-auto w-full px-6 py-12 flex-1">
+  
+  <div class="flex flex-col md:flex-row items-center gap-8 mb-12">
+    <div class="relative group">
+      <div id="avatarCircle" class="w-32 h-32 rounded-3xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-4xl font-extrabold shadow-2xl border border-white/10">
+        </div>
+      <div class="absolute -bottom-2 -right-2 bg-green-500 w-6 h-6 rounded-full border-4 border-darkbg"></div>
+    </div>
+
+    <div class="text-center md:text-left">
+      <h1 id="userNameHeading" class="font-heading text-4xl font-extrabold tracking-tight mb-2 text-white"></h1>
+      <p id="userEmailHeading" class="text-gray-400 mb-4"></p>
+      <div class="flex flex-wrap justify-center md:justify-start gap-2">
+        <span class="px-3 py-1 bg-primary/10 border border-primary/20 text-primary text-[10px] font-bold uppercase tracking-widest rounded-full">Active Learner</span>
+        <span class="px-3 py-1 bg-white/5 border border-white/10 text-gray-400 text-[10px] font-bold uppercase tracking-widest rounded-full">Free Tier</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+    <div class="glass-card p-6 rounded-2xl text-center">
+      <h3 class="text-2xl font-bold text-white" id="statEnrolled">0</h3>
+      <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">Enrolled</p>
+    </div>
+    <div class="glass-card p-6 rounded-2xl text-center">
+      <h3 class="text-2xl font-bold text-green-400" id="statFinished">0</h3>
+      <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">Finished</p>
+    </div>
+    <div class="glass-card p-6 rounded-2xl text-center">
+      <h3 class="text-2xl font-bold text-primary">1</h3>
+      <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">Badges</p>
+    </div>
+    <div class="glass-card p-6 rounded-2xl text-center">
+      <h3 class="text-2xl font-bold text-purple-400" id="statCert">0</h3>
+      <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">Certificates</p>
+    </div>
+  </div>
+
+  <div class="glass-card rounded-3xl overflow-hidden shadow-2xl">
+    <div class="px-8 py-6 border-b border-white/5 bg-white/5">
+      <h2 class="font-heading font-bold text-lg">Update Profile</h2>
+    </div>
+    
+    <form id="updateProfileForm" class="p-8 space-y-6">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-2">
+          <label class="text-xs font-bold text-gray-500 uppercase tracking-widest ml-1">Full Name</label>
+          <input type="text" id="inputName" required
+            class="w-full bg-darkbg border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition">
+        </div>
+        <div class="space-y-2">
+          <label class="text-xs font-bold text-gray-500 uppercase tracking-widest ml-1">Email (Primary)</label>
+          <input type="email" id="inputEmail" readonly
+            class="w-full bg-darkbg/50 border border-white/5 rounded-xl px-4 py-3 text-gray-500 cursor-not-allowed">
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-4">
+        <button type="submit" 
+          class="bg-primary hover:bg-secondary text-white font-bold py-3 px-8 rounded-xl transition-all shadow-lg shadow-primary/25 active:scale-95">
+          Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer class="mt-auto bg-[#0A051A] text-gray-500 py-8 border-t border-white/5">
+  <div class="max-w-5xl mx-auto px-6 flex justify-between items-center text-xs">
+    <p>© 2026 Code Guide LMS</p>
+    <div class="flex gap-4">
+      <a href="dashboard.html" class="hover:text-white">Dashboard</a>
+      <a href="course.html" class="hover:text-white">Browse Courses</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // 1. Protection & Auth
+  protectPage();
+
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  // 2. Initialize UI with User Data
+  if (user) {
+    document.getElementById("userNameHeading").innerText = user.name;
+    document.getElementById("userEmailHeading").innerText = user.email;
+    document.getElementById("inputName").value = user.name;
+    document.getElementById("inputEmail").value = user.email;
+    document.getElementById("avatarCircle").innerText = user.name.charAt(0).toUpperCase();
+
+    // Stats Logic (Using your standard course storage)
+    const enrolled = JSON.parse(localStorage.getItem("enrolledCourses")) || [];
+    document.getElementById("statEnrolled").innerText = enrolled.length;
+    
+    // Check how many courses are 100% finished
+    let finishedCount = 0;
+    enrolled.forEach(courseId => {
+       const progress = JSON.parse(localStorage.getItem("progress_" + courseId)) || [];
+       // Assuming courseLessons is available from script.js
+       if (courseLessons[courseId] && progress.length === courseLessons[courseId].length) {
+          finishedCount++;
+       }
+    });
+    document.getElementById("statFinished").innerText = finishedCount;
+    document.getElementById("statCert").innerText = finishedCount;
+  }
+
+  // 3. Update Profile Logic
+  document.getElementById("updateProfileForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const newName = document.getElementById("inputName").value;
+
+    // Update session
+    user.name = newName;
+    localStorage.setItem("loggedInUser", JSON.stringify(user));
+
+    // Update the main users database
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    users = users.map(u => u.email === user.email ? {...u, name: newName} : u);
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Profile successfully updated!");
+    location.reload();
+  });
+
+  function logoutUser() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Checkout | Code Guide</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6D28D9',
+            darkbg: '#0F0724',
+            surface: '#1A1033'
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-darkbg text-white font-body min-h-screen">
+
+<header class="max-w-7xl mx-auto px-6 py-8 flex justify-between items-center">
+  <div class="font-heading font-bold text-2xl tracking-tight text-white">
+    Code<span class="text-purple-500">Guide</span>
+  </div>
+  <a href="pricing.html" class="text-sm text-gray-400 hover:text-white transition-colors">
+    Cancel & Return
+  </a>
+</header>
+
+<main class="max-w-5xl mx-auto px-6 py-10">
+  <div class="grid md:grid-cols-5 gap-12 items-start">
+    
+    <div class="md:col-span-3 space-y-8">
+      <div>
+        <h1 class="font-heading text-3xl font-bold mb-2">Complete your upgrade</h1>
+        <p class="text-gray-400">Scan the secure UPI code below to gain instant access.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-8 flex flex-col md:flex-row items-center gap-8 shadow-2xl">
+        <div class="bg-gray-50 p-4 rounded-2xl border border-gray-100">
+           <img 
+            src="WhatsApp Image 2026-01-28 at 8.33.37 PM.jpeg" 
+            alt="Payment QR" 
+            class="w-48 h-48 md:w-56 md:h-56 object-contain"
+          />
+        </div>
+        
+        <div class="text-black space-y-4">
+          <div class="inline-block bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full">
+            SECURE UPI PAYMENT
+          </div>
+          <h3 class="font-heading font-bold text-xl">Scan to Pay</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">
+            Use GPay, PhonePe, or any UPI app. Ensure the amount matches your selected plan.
+          </p>
+          <div class="flex gap-3 opacity-60">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" class="h-4" alt="UPI">
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-surface border border-white/10 rounded-3xl p-8">
+        <h3 class="font-heading font-semibold text-lg mb-4">Verification Details</h3>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Transaction ID / UTR</label>
+            <input type="text" id="utr" placeholder="12-digit UPI Transaction ID" 
+              class="w-full bg-darkbg border border-white/10 rounded-xl px-4 py-3 text-white focus:border-purple-500 outline-none transition-all">
+          </div>
+          <button onclick="confirmPayment()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-purple-500/20 transition-all">
+            Confirm Payment
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="md:col-span-2 space-y-6">
+      <div class="bg-surface border border-white/10 rounded-3xl p-8">
+        <h3 class="font-heading font-bold text-xl mb-6">Order Summary</h3>
+        
+        <div class="space-y-4 mb-6">
+          <div class="flex justify-between">
+            <span class="text-gray-400" id="planLabel">Selected Plan</span>
+            <span class="font-bold text-purple-400" id="planName">Pro</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-400">Duration</span>
+            <span>Lifetime Access</span>
+          </div>
+          <div class="border-t border-white/10 pt-4 flex justify-between items-center">
+            <span class="font-heading font-bold text-lg">Total Amount</span>
+            <span class="font-heading font-bold text-2xl text-white" id="planPrice">₹3,999</span>
+          </div>
+        </div>
+
+        <div class="bg-purple-500/10 border border-purple-500/20 rounded-2xl p-4">
+          <ul class="text-sm text-gray-300 space-y-2">
+            <li>✓ Full Course Curriculum</li>
+            <li>✓ Certificate of Completion</li>
+            <li>✓ Community Access</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <p class="text-xs text-gray-500">
+          🔒 Encrypted transaction. If you face any issues, contact <strong>support@codeguide.com</strong>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  window.onload = function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const plan = urlParams.get('plan') || 'pro';
+    
+    // Logic to update the summary based on selection
+    const planData = {
+      'free': { name: 'Free', price: '₹0' },
+      'pro': { name: 'Pro Plan', price: '₹3,999' },
+      'premium': { name: 'Premium Plan', price: '₹7,999' }
+    };
+
+    const selected = planData[plan.toLowerCase()] || planData['pro'];
+    document.getElementById('planName').innerText = selected.name;
+    document.getElementById('planPrice').innerText = selected.price;
+  }
+
+  function confirmPayment() {
+    // ... your logic ...
+    window.location.href = "success.html";
+}
+</script>
+
+</body>
+</html>

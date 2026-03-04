@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code Guide</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6D28D9',
+            secondary: '#9333EA',
+            darkbg: '#0F0724'
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-darkbg text-white font-body">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between relative">
+
+  <!-- LOGO -->
+  <div class="font-heading font-semibold text-xl tracking-wide">
+    Code Guide
+  </div>
+
+  <!-- DESKTOP MENU -->
+  <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+    <a href="index.html" class="hover:text-white">Home</a>
+    <a href="course.html" class="hover:text-white">Courses</a>
+    <a href="about.html" class="hover:text-white">About</a>
+    <a href="pricing.html" class="hover:text-white">Pricing</a>
+    <a href="contact.html" class="hover:text-white">Contact</a>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="flex items-center gap-3">
+
+    <!-- MOBILE TOGGLE -->
+    <button
+      id="mobileToggleBtn"
+      type="button"
+      class="md:hidden text-gray-300 hover:text-white text-3xl p-2"
+    >
+      ☰
+    </button>
+
+    <!-- LOGIN / PROFILE JS -->
+    <div id="navAuthBtn"></div>
+
+  </div>
+
+  <!-- MOBILE MENU PANEL -->
+  <div id="mobileMenu"
+    class="absolute top-full left-0 w-full bg-[#12092f] border-t border-white/10
+           hidden md:hidden z-40">
+
+    <div class="flex flex-col px-6 py-4 space-y-4 text-sm text-gray-300">
+      <a href="index.html">Home</a>
+      <a href="course.html">Courses</a>
+      <a href="about.html">About</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+</nav>
+
+
+
+
+<!-- ================= HERO ================= -->
+<section class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 py-16 md:py-20 grid md:grid-cols-2 gap-12 items-center">
+
+    <!-- LEFT -->
+    <div class="text-center md:text-left">
+      <span class="inline-block bg-green-500/20 text-green-300 px-4 py-1 rounded-full text-sm mb-4 font-medium">
+        ✔ Verified & Industry-Ready Courses
+      </span>
+
+      <h1 class="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight">
+        Learn Code <br />
+        <span class="text-purple-400">From Coder</span>
+      </h1>
+
+      <p class="text-gray-300 mt-6 max-w-md mx-auto md:mx-0 text-base leading-relaxed">
+        Get quality courses with the best price.
+        Learn coding from industry experts and build real projects.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+        <a href="course.html"
+           class="bg-purple-600 px-6 py-3 rounded-full font-semibold hover:bg-purple-700 text-center">
+          Get Started
+        </a>
+        <a href="course.html"
+           class="border border-white/30 px-6 py-3 rounded-full hover:bg-white/10 text-center">
+          Browse Courses
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="flex flex-wrap md:flex-nowrap gap-6 justify-center">
+      <div class="bg-white text-black rounded-3xl p-4 w-40 sm:w-44 text-center shadow-xl">
+        <img src="WhatsApp Image 2026-01-22 at 2.31.16 PM.jpeg" class="rounded-xl mb-3 mx-auto" />
+        <h4 class="font-heading font-semibold">Mothi Krishna</h4>
+        <p class="text-sm text-gray-500">Instructor</p>
+      </div>
+
+      <div class="bg-white text-black rounded-3xl p-4 w-40 sm:w-44 text-center shadow-xl md:translate-y-10">
+        <img src="WhatsApp Image 2026-01-22 at 2.31.15 PM.jpeg" class="rounded-xl mb-3 mx-auto" />
+        <h4 class="font-heading font-semibold">Monish Babu</h4>
+        <p class="text-sm text-gray-500">Web Developer</p>
+      </div>
+
+      <div class="bg-white text-black rounded-3xl p-4 w-40 sm:w-44 text-center shadow-xl">
+        <img src="GF.jpeg" class="rounded-xl mb-3 mx-auto" />
+        <h4 class="font-heading font-semibold">Deva Rishi </h4>
+        <p class="text-sm text-gray-500">UI / UX Designer</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="max-w-7xl mx-auto px-6 pb-20">
+  <h2 class="font-heading text-xl font-bold mb-6 tracking-widest text-center md:text-left">
+    WE ARE GROWING
+  </h2>
+
+  <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+    <div class="bg-white text-black rounded-2xl p-6 text-center md:text-left">
+      <p class="text-sm text-gray-500 uppercase">Our Students</p>
+      <h3 class="font-heading text-3xl font-extrabold mt-2">14K+</h3>
+    </div>
+
+    <div class="bg-purple-600 rounded-2xl p-6 text-center md:text-left">
+      <p class="text-sm text-purple-200 uppercase">Courses</p>
+      <h3 class="font-heading text-3xl font-extrabold mt-2">3000+</h3>
+    </div>
+
+    <div class="bg-white text-black rounded-2xl p-6 text-center md:text-left">
+      <p class="text-sm text-gray-500 uppercase">Mentors</p>
+      <h3 class="font-heading text-3xl font-extrabold mt-2">320+</h3>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="mt-24 bg-gradient-to-b from-[#12092f] to-[#0F0724] text-gray-300">
+  <div class="border-t border-white/10 py-6 text-center text-sm">
+    © 2026 <span class="text-white font-medium">Code Guide</span>. All rights reserved.
+  </div>
+</footer>
+
+<!-- ================= JS ================= -->
+<script src="script.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    updateNavbar();
+  });
+</script>
+
+</body>
+</html>
